@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  hades-gateway:
+    build: ./core
+    ports:
+      - "8080:8080"
+    environment:
+      - ADMIN_KEY=71cbdb4071fc9a3e335448e94ad92e66af143a9f060000c3bf59c600a90cef13
+      - NODE_ENV=production
+    networks:
+      - hades-mesh
+    restart: always
+
+  kronoz-worker:
+    build: ./workers
+    deploy:
+      replicas: 5 # Escalado de 5 oráculos simultáneos
+    environment:
+      - GATEWAY_URL=http://hades-gateway:8080
+      - API_KEY=71cbdb4071fc9a3e335448e94ad92e66af143a9f060000c3bf59c600a90cef13
+    networks:
+      - hades-mesh
+    restart: on-failure
+
+networks:
+  hades-mesh:
+    driver: bridge

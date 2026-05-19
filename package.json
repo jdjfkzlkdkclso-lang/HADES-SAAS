@@ -1,0 +1,1 @@
+{"name":"hades-omega-saas","dependencies":{"fastify":"^4.26.0","@fastify/rate-limit":"^9.1.0","@fastify/helmet":"^11.1.1","@fastify/under-pressure":"^8.3.0","pino-pretty":"^10.3.1"}}
